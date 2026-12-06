@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Test: natverk.js</title>
+<script>
+  // Körs före natverk.js. Med ?reducerad=1 låtsas vi att användaren valt reducerad rörelse
+  // och räknar anrop till requestAnimationFrame.
+  window.REDUCERAD = new URLSearchParams(location.search).has("reducerad");
+  window.RAF_ANROP = 0;
+  if (window.REDUCERAD) {
+    const orig = window.matchMedia.bind(window);
+    window.matchMedia = q => q.includes("prefers-reduced-motion")
+      ? { matches: true, media: q, addEventListener() {}, removeEventListener() {} } : orig(q);
+  }
+  const rafOrig = window.requestAnimationFrame.bind(window);
+  window.requestAnimationFrame = f => { window.RAF_ANROP++; return rafOrig(f); };
+</script>
+<script src="../natverk.js"></script>
+</head>
+<body>
+<a class="epost" href="#" data-namn="test" data-doman="example.com"></a>
+<ul id="tl">
+  <li class="tjanst" data-form="kugghjul"><button type="button">A</button><p>a</p></li>
+  <li class="tjanst" data-form="krets"><button type="button">B</button><p>b</p></li>
+  <li class="tjanst" data-form="matkurva"><button type="button">C</button><p>c</p></li>
+  <li class="tjanst" data-form="natverk"><button type="button">D</button><p>d</p></li>
+</ul>
+<canvas id="tc" style="display:block;width:760px;aspect-ratio:2/1"></canvas>
+<pre id="resultat"></pre>
+<script>
+window.addEventListener("load", () => {
+  const res = [];
+  const kontroll = (namn, fn) => {
+    try { const [ok, info] = fn(); res.push({ namn, ok: !!ok, info: info ?? "" }); }
+    catch (e) { res.push({ namn, ok: false, info: String(e && e.stack || e) }); }
+  };
+  const N = window.Natverk;
+  const namn = ["kugghjul", "krets", "matkurva", "natverk"];
+
+  function avstandTillPolylinje(p, poly) {
+    let min = Infinity;
+    for (let i = 0; i < poly.length - 1; i++) {
+      const [ax, ay] = poly[i], [bx, by] = poly[i + 1], dx = bx - ax, dy = by - ay;
+      const L2 = dx * dx + dy * dy || 1;
+      const t = Math.max(0, Math.min(1, ((p.x - ax) * dx + (p.y - ay) * dy) / L2));
+      min = Math.min(min, Math.hypot(p.x - (ax + t * dx), p.y - (ay + t * dy)));
+    }
+    return min;
+  }
+
+  if (!window.REDUCERAD) {
+    kontroll("former_inom_ram", () => {
+      const fel = [];
+      for (const n of namn) for (const poly of N.former[n]()) for (const [x, y] of poly)
+        if (Math.abs(x) > 140 || Math.abs(y) > 110) fel.push(`${n}: ${x.toFixed(1)},${y.toFixed(1)}`);
+      return [fel.length === 0, fel.slice(0, 5).join("; ")];
+    });
+    kontroll("sampla_langd", () => {
+      const fel = [];
+      for (const n of namn) for (const k of [60, 110]) { const l = N.sampla(N.former[n](), k).length; if (l !== k) fel.push(`${n}/${k}: ${l}`); }
+      return [fel.length === 0, fel.join("; ")];
+    });
+    kontroll("sampla_pa_linjen", () => {
+      const fel = [];
+      for (const n of namn) {
+        const polys = N.former[n]();
+        for (const p of N.sampla(polys, 110)) {
+          if (p.g < 0) continue;
+          const d = avstandTillPolylinje(p, polys[p.g]);
+          if (d > 0.5) fel.push(`${n} g${p.g}: ${d.toFixed(2)}`);
+        }
+      }
+      return [fel.length === 0, fel.slice(0, 5).join("; ")];
+    });
+    const lista = document.getElementById("tl"), canvas = document.getElementById("tc");
+    const nat = N.start(canvas, lista);
+    kontroll("valj_satter_aktiv", () => {
+      nat.valj(2);
+      const aktiva = lista.querySelectorAll("li.aktiv");
+      return [aktiva.length === 1 && aktiva[0].dataset.form === "matkurva", `${aktiva.length} aktiva`];
+    });
+    kontroll("canvas_foljer_bredd", () => {
+      canvas.style.width = "400px";
+      window.dispatchEvent(new Event("resize"));
+      const dpr = window.devicePixelRatio || 1;
+      return [canvas.width === Math.round(400 * dpr), `width=${canvas.width}, dpr=${dpr}`];
+    });
+    kontroll("epost_satts_ihop", () => {
+      const a = document.querySelector("a.epost");
+      return [a.getAttribute("href") === "mailto:test@example.com", a.getAttribute("href")];
+    });
+    nat.stopp();
+
+    kontroll("kontur_alla_kanter", () => {
+      // Varje öppen polylinje med c punkter ska ge c-1 par, varje sluten c par.
+      const fel = [];
+      for (const n of namn) {
+        const pts = N.sampla(N.former[n](), 110), par = N.konturpar(pts), per = {};
+        pts.forEach(p => { per[p.g] = per[p.g] || { c: 0, sluten: p.sluten }; per[p.g].c++; });
+        const parPer = {};
+        par.forEach(([i, j]) => { if (pts[i].g !== pts[j].g) fel.push(`${n}: par över gränsen`); parPer[pts[i].g] = (parPer[pts[i].g] || 0) + 1; });
+        for (const g in per) { const v = per[g].c - 1 + (per[g].sluten && per[g].c > 2 ? 1 : 0); if ((parPer[g] || 0) !== v) fel.push(`${n} g${g}: ${parPer[g] || 0}/${v}`); }
+      }
+      return [fel.length === 0, fel.slice(0, 5).join("; ")];
+    });
+    kontroll("kugghjul_ar_slutet", () => {
+      const pts = N.sampla(N.former.kugghjul(), 110);
+      return [pts.filter(p => p.g === 0).every(p => p.sluten) && pts.filter(p => p.g === 1).every(p => p.sluten), ""];
+    });
+    kontroll("inga_dubletter", () => {
+      const fel = [];
+      for (const n of namn) {
+        const pts = N.sampla(N.former[n](), 110);
+        for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++)
+          if (pts[i].g === pts[j].g && Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y) < 0.5) fel.push(`${n} g${pts[i].g}`);
+      }
+      return [fel.length === 0, fel.slice(0, 5).join("; ")];
+    });
+
+    const vanta = ms => new Promise(r => setTimeout(r, ms));
+    const aktivForm = l => (l.querySelector("li.aktiv") || {}).dataset?.form;
+    (async () => {
+      // Hovring håller kvar valet, och efter pausen byter den igen.
+      const l2 = lista.cloneNode(true); l2.id = "tl2"; document.body.appendChild(l2);
+      const c2 = document.createElement("canvas"); c2.style.cssText = "display:block;width:300px;aspect-ratio:2/1;position:fixed;top:0;left:0"; document.body.appendChild(c2);
+      const n2 = N.start(c2, l2, { byteMs: 100, pausMs: 100 });
+      l2.dispatchEvent(new Event("pointerenter"));
+      const fore = aktivForm(l2);
+      await vanta(700);
+      res.push({ namn: "haller_vid_hovring", ok: aktivForm(l2) === fore, info: `${fore} -> ${aktivForm(l2)}` });
+      const sedda = new Set();
+      const obs = new MutationObserver(() => sedda.add(aktivForm(l2)));
+      obs.observe(l2, { subtree: true, attributes: true, attributeFilter: ["class"] });
+      l2.dispatchEvent(new Event("pointerleave"));
+      await vanta(700);
+      obs.disconnect();
+      sedda.delete(fore);
+      res.push({ namn: "byter_efter_paus", ok: sedda.size > 0, info: `${fore} -> ${[...sedda].join(",")}` });
+      n2.stopp();
+
+      // Utanför bild körs ingen animationsloop, och den startar igen när canvasen syns.
+      // (IntersectionObserver anropar synlighet(); headless Edge renderar för sällan för att testa observatören själv.)
+      const n3 = N.start(c2, l2);
+      const fore3 = n3.kor();
+      n3.synlighet(false);
+      const dold = n3.kor();
+      n3.synlighet(true);
+      res.push({ namn: "pausar_utanfor_bild", ok: fore3 === true && dold === false && n3.kor() === true, info: `${fore3}/${dold}/${n3.kor()}` });
+      n3.stopp();
+      document.getElementById("resultat").textContent = JSON.stringify(res);
+    })();
+  } else {
+    const fore = window.RAF_ANROP;
+    const nat = N.start(document.getElementById("tc"), document.getElementById("tl"));
+    nat.valj(1);
+    setTimeout(() => {
+      const anrop = window.RAF_ANROP - fore;
+      res.push({ namn: "ingen_loop", ok: anrop === 0, info: `${anrop} anrop` });
+      const aktiv = document.querySelector("#tl li.aktiv");
+      res.push({ namn: "valj_utan_rorelse", ok: !!aktiv && aktiv.dataset.form === "krets", info: aktiv ? aktiv.dataset.form : "ingen" });
+      nat.stopp();
+      document.getElementById("resultat").textContent = JSON.stringify(res);
+    }, 500);
+  }
+});
+</script>
+</body>
+</html>

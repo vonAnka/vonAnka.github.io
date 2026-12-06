@@ -1,0 +1,97 @@
+@font-face { font-family: "Plex Sans"; font-weight: 300; font-display: swap; src: url("fonts/plex-sans-300.woff2") format("woff2"); }
+@font-face { font-family: "Plex Sans"; font-weight: 400; font-display: swap; src: url("fonts/plex-sans-400.woff2") format("woff2"); }
+@font-face { font-family: "Plex Sans"; font-weight: 600; font-display: swap; src: url("fonts/plex-sans-600.woff2") format("woff2"); }
+@font-face { font-family: "Plex Mono"; font-weight: 400; font-display: swap; src: url("fonts/plex-mono-400.woff2") format("woff2"); }
+
+:root {
+  --papper: #f6f4ee;
+  --black: #1d2733;
+  --accent: #d9622b;
+  --accent-text: #b24a17;
+  --linje: #1d273310;
+  --dampad: #1d2733b3;
+  --sans: "Plex Sans", system-ui, sans-serif;
+  --mono: "Plex Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  background-color: var(--papper);
+  background-image: linear-gradient(var(--linje) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--linje) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--black);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.sida { max-width: 1100px; margin: 0 auto; padding: 0 44px; }
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Sidhuvud */
+.sidhuvud {
+  display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  padding: 20px 0; border-bottom: 1.5px solid var(--black);
+}
+.sidhuvud .namn { font-family: var(--mono); font-size: 14px; letter-spacing: .04em; text-decoration: none; }
+.sidhuvud nav { display: flex; align-items: center; gap: 22px; font-size: 15px; }
+.sidhuvud nav a { text-decoration: none; }
+.sprak { display: flex; gap: 8px; margin-left: 6px; }
+.flagga { display: block; line-height: 0; opacity: .45; border: 1px solid transparent; }
+.flagga svg { width: 22px; height: 15px; display: block; }
+.flagga:hover, .flagga[aria-current="page"] { opacity: 1; }
+.flagga[aria-current="page"] { border-color: var(--black); }
+
+/* Avsnitt */
+section { padding: 64px 0; border-bottom: 1.5px solid var(--black); }
+h1 { font-weight: 300; font-size: 46px; line-height: 1.12; max-width: 17em; margin-bottom: 24px; }
+h2 { font-weight: 600; font-size: 24px; line-height: 1.25; margin-bottom: 24px; }
+p { max-width: 62ch; }
+
+.inledning { padding-top: 80px; }
+.inledning p { font-size: 19px; }
+.inledning .epost { display: inline-block; margin-top: 26px; font-weight: 600; }
+
+/* Tjänster: lista och nätverk */
+.tjanster .ramverk { display: grid; grid-template-columns: 360px 1fr; gap: 40px; align-items: center; }
+#tjanster-lista { list-style: none; }
+.tjanst { border-top: 1px solid #1d273340; border-left: 3px solid transparent; padding: 14px 0 14px 16px; transition: border-color .2s; }
+.tjanst:last-child { border-bottom: 1px solid #1d273340; }
+.tjanst button {
+  all: unset; cursor: pointer; display: block;
+  font-family: var(--sans); font-size: 18px; font-weight: 600; line-height: 1.3;
+}
+.tjanst button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.tjanst p { font-size: 15px; color: var(--dampad); margin-top: 6px; }
+.tjanst.aktiv { border-left-color: var(--accent); }
+.tjanst.aktiv button { color: var(--accent-text); }
+#natverk { display: block; width: 100%; aspect-ratio: 2 / 1; touch-action: pan-y; }
+
+/* Om och kontakt */
+.om p + p { margin-top: 14px; }
+.kontakt p { margin-bottom: 18px; }
+.kontakt ul { list-style: none; }
+.kontakt li { padding: 4px 0; }
+.kontakt .epost { font-weight: 600; }
+
+.sidfot { padding: 24px 0 40px; font-family: var(--mono); font-size: 13px; color: var(--dampad); }
+
+@media (max-width: 720px) {
+  .sida { padding: 0 20px; }
+  .sidhuvud { flex-wrap: wrap; }
+  .sidhuvud nav { gap: 16px; flex-wrap: wrap; }
+  section { padding: 44px 0; }
+  .inledning { padding-top: 48px; }
+  h1 { font-size: 32px; }
+  .inledning p { font-size: 17px; }
+  .tjanster .ramverk { grid-template-columns: 1fr; gap: 24px; }
+  #natverk { aspect-ratio: 4 / 3; }
+}

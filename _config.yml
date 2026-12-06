@@ -1,0 +1,7 @@
+# GitHub Pages (Jekyll): publicera bara själva sidan.
+exclude:
+  - tests
+  - docs
+  - _skisser
+  - CLAUDE.md
+  - README.md

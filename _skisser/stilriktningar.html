@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Förslag på utseende – tre riktningar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;600&family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, sans-serif; background: #e9e9e9; color: #222; }
+  .intro { max-width: 1100px; margin: 0 auto; padding: 40px 24px 10px; }
+  .intro h1 { font-size: 26px; margin-bottom: 8px; }
+  .intro p { color: #555; line-height: 1.5; max-width: 760px; }
+  .label { max-width: 1100px; margin: 40px auto 12px; padding: 0 24px; display: flex; align-items: baseline; gap: 14px; }
+  .label b { font-size: 22px; }
+  .label span { color: #555; }
+  .frame { max-width: 1100px; margin: 0 auto; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,.15); }
+  .end { height: 80px; }
+
+  /* ========== A: Ritningen ========== */
+  .a { background: #f6f4ee; color: #1d2733; font-family: 'IBM Plex Sans', sans-serif;
+       background-image: linear-gradient(#1d273310 1px, transparent 1px), linear-gradient(90deg, #1d273310 1px, transparent 1px);
+       background-size: 24px 24px; }
+  .a nav { display: flex; justify-content: space-between; padding: 22px 48px; border-bottom: 1.5px solid #1d2733;
+           font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: .04em; }
+  .a nav a { color: #1d2733; text-decoration: none; margin-left: 24px; }
+  .a .hero { padding: 72px 48px 56px; position: relative; }
+  .a .tag { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #d9622b; letter-spacing: .12em; }
+  .a h2 { font-weight: 300; font-size: 54px; line-height: 1.05; margin: 14px 0 20px; max-width: 760px; }
+  .a h2 strong { font-weight: 600; }
+  .a .hero p { max-width: 560px; line-height: 1.6; font-size: 17px; }
+  .a .dim { position: absolute; right: 48px; top: 80px; width: 220px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #1d2733aa; }
+  .a .dim svg { display: block; }
+  .a .sec { padding: 40px 48px; border-top: 1.5px solid #1d2733; }
+  .a .sec h3 { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px; letter-spacing: .12em; margin-bottom: 24px; }
+  .a .grid { display: grid; grid-template-columns: repeat(5, 1fr); border: 1.5px solid #1d2733; background: #f6f4ee; }
+  .a .cell { padding: 20px 16px; border-right: 1px solid #1d273355; }
+  .a .cell:last-child { border-right: 0; }
+  .a .cell .n { font-family: 'IBM Plex Mono', monospace; color: #d9622b; font-size: 12px; }
+  .a .cell h4 { font-weight: 600; font-size: 15px; margin: 10px 0 8px; line-height: 1.25; }
+  .a .cell p { font-size: 13px; line-height: 1.5; color: #1d2733cc; }
+  .a .foot { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; padding: 40px 48px 48px; border-top: 1.5px solid #1d2733; }
+  .a .foot p { line-height: 1.6; }
+  .a .titleblock { border: 1.5px solid #1d2733; font-family: 'IBM Plex Mono', monospace; font-size: 12px; background: #f6f4ee; }
+  .a .titleblock div { padding: 8px 12px; border-bottom: 1px solid #1d273355; display: flex; justify-content: space-between; }
+  .a .titleblock div:last-child { border-bottom: 0; }
+
+  /* ========== B: Mörk och precis ========== */
+  .b { background: #1a232b; color: #e8ecef; font-family: 'Archivo', sans-serif; }
+  .b nav { display: flex; justify-content: space-between; align-items: center; padding: 24px 56px; }
+  .b nav .logo { font-weight: 800; letter-spacing: .02em; }
+  .b nav a { color: #9fb0bd; text-decoration: none; margin-left: 28px; font-size: 14px; }
+  .b nav .btn { color: #1a232b; background: #e8a33d; padding: 9px 16px; border-radius: 4px; font-weight: 600; }
+  .b .hero { padding: 80px 56px 70px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; }
+  .b .kicker { font-family: 'JetBrains Mono', monospace; color: #e8a33d; font-size: 13px; }
+  .b h2 { font-weight: 800; font-size: 52px; line-height: 1.02; margin: 16px 0 22px; letter-spacing: -.01em; }
+  .b .hero p { color: #b7c3cc; line-height: 1.6; font-size: 17px; max-width: 520px; }
+  .b .portrait { aspect-ratio: 4/5; border-radius: 6px; background: linear-gradient(160deg, #2d3a45, #22303a); display: flex; align-items: center; justify-content: center; color: #6c7f8d; font-size: 13px; border: 1px solid #33434f; }
+  .b .sec { padding: 56px; background: #202b34; }
+  .b .sec h3 { font-size: 13px; font-family: 'JetBrains Mono', monospace; color: #e8a33d; font-weight: 400; margin-bottom: 8px; }
+  .b .sec .h { font-size: 30px; font-weight: 600; margin-bottom: 30px; }
+  .b .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .b .card { background: #1a232b; border: 1px solid #33434f; border-radius: 6px; padding: 24px; }
+  .b .card .ic { width: 34px; height: 34px; border-radius: 6px; background: #e8a33d22; color: #e8a33d; display: flex; align-items: center; justify-content: center; font-size: 16px; margin-bottom: 16px; }
+  .b .card h4 { font-size: 17px; margin-bottom: 8px; }
+  .b .card p { color: #9fb0bd; font-size: 14px; line-height: 1.55; }
+  .b .card.cta { background: #e8a33d; color: #1a232b; border: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .b .card.cta p { color: #1a232bcc; }
+  .b .foot { padding: 40px 56px; display: flex; justify-content: space-between; color: #9fb0bd; font-size: 14px; border-top: 1px solid #33434f; }
+
+  /* ========== C: Ljus och personlig ========== */
+  .c { background: #fbf7f0; color: #2a2622; font-family: 'Work Sans', sans-serif; }
+  .c nav { display: flex; justify-content: space-between; padding: 26px 60px; font-size: 15px; }
+  .c nav .logo { font-family: 'Fraunces', serif; font-size: 20px; }
+  .c nav a { color: #2a2622; text-decoration: none; margin-left: 26px; }
+  .c .hero { padding: 60px 60px 70px; display: grid; grid-template-columns: 220px 1fr; gap: 48px; align-items: center; }
+  .c .round { width: 220px; height: 220px; border-radius: 50%; background: #e5d3b3; display: flex; align-items: center; justify-content: center; color: #8a7350; font-size: 13px;
+              box-shadow: 0 0 0 10px #fbf7f0, 0 0 0 11px #c9a875; }
+  .c h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 50px; line-height: 1.1; margin-bottom: 20px; }
+  .c h2 em { font-style: italic; color: #a8642a; }
+  .c .hero p { font-size: 18px; line-height: 1.65; max-width: 600px; color: #4a443d; }
+  .c .sec { padding: 56px 60px; background: #f3ebdd; }
+  .c .sec h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 32px; margin-bottom: 30px; }
+  .c .list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+  .c .item { padding: 18px 0; border-bottom: 1px solid #d9c7a8; display: grid; grid-template-columns: 36px 1fr; }
+  .c .item .dot { width: 12px; height: 12px; border-radius: 50%; background: #a8642a; margin-top: 7px; }
+  .c .item h4 { font-weight: 500; font-size: 18px; margin-bottom: 4px; }
+  .c .item p { font-size: 15px; color: #5e564c; line-height: 1.55; }
+  .c .foot { padding: 50px 60px 60px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 50px; }
+  .c .foot h3 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 26px; margin-bottom: 12px; }
+  .c .foot p { line-height: 1.65; color: #4a443d; }
+  .c .mail { display: inline-block; margin-top: 14px; padding: 12px 20px; background: #2a2622; color: #fbf7f0; border-radius: 30px; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>Tre förslag på utseende</h1>
+  <p>Samma innehåll i tre olika stilar. Texterna är utkast och kan ändras. Det är känslan och upplägget du väljer här. Svara i chatten: vilken känns mest som du, och vad vill du låna från de andra?</p>
+</div>
+
+<!-- ================= A ================= -->
+<div class="label"><b>A · Ritningen</b><span>Teknisk, ljus, rutnät och ritningshuvud. Signalerar konstruktör.</span></div>
+<div class="frame a">
+  <nav><span>ANDREAS JOHANSSON</span><span><a href="#">TJÄNSTER</a><a href="#">OM</a><a href="#">KONTAKT</a></span></nav>
+  <div class="hero">
+    <div class="tag">MEKATRONIK · KONSTRUKTION · MJUKVARA</div>
+    <h2>Från idé till <strong>fungerande prototyp</strong>, där mekanik och mjukvara möts.</h2>
+    <p>Civilingenjör i mekatronik med 15+ års erfarenhet av produktutveckling, från mekanismer och kapslingar till inbyggd Linux och styrning. Jag tar uppdrag genom min enskilda firma.</p>
+    <div class="dim">
+      <svg width="220" height="120" viewBox="0 0 220 120" fill="none" stroke="#1d2733" stroke-width="1.2">
+        <circle cx="70" cy="62" r="34"/><circle cx="70" cy="62" r="8"/>
+        <circle cx="150" cy="62" r="22"/><circle cx="150" cy="62" r="6"/>
+        <line x1="70" y1="10" x2="70" y2="20" /><line x1="150" y1="10" x2="150" y2="20"/>
+        <line x1="70" y1="14" x2="150" y2="14" stroke="#d9622b"/>
+        <path d="M74 11 L70 14 L74 17 M146 11 L150 14 L146 17" stroke="#d9622b"/>
+        <line x1="20" y1="62" x2="200" y2="62" stroke-dasharray="6 3 1 3" stroke-width=".8"/>
+      </svg>
+      <div style="text-align:center;margin-top:-4px">c/c 80.00 ±0.05</div>
+    </div>
+  </div>
+  <div class="sec">
+    <h3>TJÄNSTER</h3>
+    <div class="grid">
+      <div class="cell"><div class="n">01</div><h4>Mekanikkonstruktion &amp; prototyper</h4><p>Mekanismer, kapslingar och tätning för tuffa miljöer. 3D-print och tillverkningsunderlag.</p></div>
+      <div class="cell"><div class="n">02</div><h4>Inbyggda system &amp; kamera&shy;plattformar</h4><p>Embedded Linux på ARM-plattformar, kamerasensorer, ISP, C/C++ och Python.</p></div>
+      <div class="cell"><div class="n">03</div><h4>Styrning, automation &amp; testriggar</h4><p>Rörelsestyrning, vision, PLC och automatiserade provriggar.</p></div>
+      <div class="cell"><div class="n">04</div><h4>AI-stödd produkt&shy;utveckling</h4><p>Utbildning och workshops i att använda AI och kodbaserad CAD i konstruktionsarbetet.</p></div>
+      <div class="cell"><div class="n">05</div><h4>Unity &amp; 3D</h4><p>Interaktiva 3D-applikationer, produktvisualisering och CAD i Unity.</p></div>
+    </div>
+  </div>
+  <div class="foot">
+    <div><p>Jag har utvecklat kamerasystem för extrema miljöer, betalautomater, förpackningsmaskiner och konsumentprodukter, bland annat hos ISEC, Scan Coin, Ecolean och IKEA.</p></div>
+    <div class="titleblock">
+      <div><span>KONTAKT</span><span>REV A</span></div>
+      <div><span>E-post</span><span>namn@exempel.se</span></div>
+      <div><span>LinkedIn</span><span>/in/andreas-johansson</span></div>
+      <div><span>Ort</span><span>Ängelholm</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= B ================= -->
+<div class="label"><b>B · Mörk och precis</b><span>Modern teknikkänsla, mörk bakgrund, bärnstensfärgad accent och porträtt.</span></div>
+<div class="frame b">
+  <nav><span class="logo">Andreas Johansson</span><span><a href="#">Tjänster</a><a href="#">Om mig</a><a href="#" class="btn">Kontakta mig</a></span></nav>
+  <div class="hero">
+    <div>
+      <div class="kicker">// mekatronik · konstruktion · mjukvara</div>
+      <h2>Jag bygger produkter som rör sig, känner och tänker.</h2>
+      <p>Civilingenjör i mekatronik med 15+ års erfarenhet. Mekanik, inbyggda system och styrning under ett och samma tak, från första skiss till fungerande prototyp.</p>
+    </div>
+    <div class="portrait">[ porträttfoto ]</div>
+  </div>
+  <div class="sec">
+    <h3>// tjänster</h3>
+    <div class="h">Det här kan jag hjälpa till med</div>
+    <div class="cards">
+      <div class="card"><div class="ic">⚙</div><h4>Mekanikkonstruktion &amp; prototyper</h4><p>Mekanismer, kapslingar och tätning. 3D-print och tillverkningsunderlag.</p></div>
+      <div class="card"><div class="ic">▣</div><h4>Inbyggda system &amp; kamera</h4><p>Embedded Linux på ARM-plattformar, sensorer, ISP, C/C++ och Python.</p></div>
+      <div class="card"><div class="ic">↻</div><h4>Styrning &amp; testriggar</h4><p>Rörelsestyrning, vision, PLC och automatiserade provriggar.</p></div>
+      <div class="card"><div class="ic">✦</div><h4>AI-stödd produktutveckling</h4><p>Utbildning och workshops i AI och kodbaserad CAD för konstruktörer.</p></div>
+      <div class="card"><div class="ic">◆</div><h4>Unity &amp; 3D</h4><p>Interaktiva 3D-applikationer och produktvisualisering.</p></div>
+      <div class="card cta"><h4>Har du ett projekt?</h4><p>Berätta kort vad du behöver, så hör jag av mig.</p><b>namn@exempel.se →</b></div>
+    </div>
+  </div>
+  <div class="foot"><span>Andreas Johansson · Enskild firma · Ängelholm</span><span>LinkedIn ↗</span></div>
+</div>
+
+<!-- ================= C ================= -->
+<div class="label"><b>C · Ljus och personlig</b><span>Varm och personlig, serif-rubriker och trätoner. Mer "människan bakom".</span></div>
+<div class="frame c">
+  <nav><span class="logo">Andreas Johansson</span><span><a href="#">Tjänster</a><a href="#">Om mig</a><a href="#">Kontakt</a></span></nav>
+  <div class="hero">
+    <div class="round">[ porträtt ]</div>
+    <div>
+      <h2>Hej! Jag hjälper dig från <em>idé</em> till något som faktiskt fungerar.</h2>
+      <p>Jag är civilingenjör i mekatronik och har i över 15 år utvecklat produkter där mekanik, elektronik och mjukvara behöver fungera ihop. Nu tar jag också egna uppdrag.</p>
+    </div>
+  </div>
+  <div class="sec">
+    <h3>Vad jag erbjuder</h3>
+    <div class="list">
+      <div class="item"><div class="dot"></div><div><h4>Mekanikkonstruktion &amp; prototyper</h4><p>Mekanismer, kapslingar, tätning, 3D-print och tillverkningsunderlag.</p></div></div>
+      <div class="item"><div class="dot"></div><div><h4>Inbyggda system &amp; kameraplattformar</h4><p>Embedded Linux på ARM-plattformar, sensorer och ISP.</p></div></div>
+      <div class="item"><div class="dot"></div><div><h4>Styrning, automation &amp; testriggar</h4><p>Rörelsestyrning, vision, PLC och provriggar.</p></div></div>
+      <div class="item"><div class="dot"></div><div><h4>AI-stödd produktutveckling</h4><p>Utbildning och workshops för konstruktörer.</p></div></div>
+      <div class="item"><div class="dot"></div><div><h4>Unity &amp; 3D</h4><p>Interaktiva 3D-applikationer och visualisering.</p></div></div>
+    </div>
+  </div>
+  <div class="foot">
+    <div><h3>Lite om mig</h3><p>Jag har jobbat med allt från kamerasystem för extrema miljöer och betalautomater till förpackningsmaskiner och IKEA-produkter. Bäst trivs jag när något ska röra sig, mätas och styras.</p></div>
+    <div><h3>Hör av dig</h3><p>Berätta kort om ditt projekt.</p><a class="mail" href="#">namn@exempel.se</a></div>
+  </div>
+</div>
+
+<div class="end"></div>
+</body>
+</html>
